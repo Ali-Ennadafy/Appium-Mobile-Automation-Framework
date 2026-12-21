@@ -66,14 +66,6 @@ Run the test suite:
     README.md
     wdio.conf.js
 
-## Roadmap
-- [x] Initial project setup
-- [x] Appium and UiAutomator2 configuration
-- [x] Initial Page Object Model structure
-- [ ] Validate test execution on a physical Android device
-- [ ] Expand mobile browser test coverage
-- [ ] Add test reporting and CI integration
-- [ ] Explore native Android application automation
 
 ## Author
 Ali Ennadafy
