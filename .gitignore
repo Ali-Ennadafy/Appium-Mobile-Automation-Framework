@@ -1,0 +1,29 @@
+﻿# Dependencies
+node_modules/
+
+# Test reports and results
+allure-results/
+allure-report/
+reports/
+test-results/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.idea/
+.vscode/
+
+# Temporary files
+*.tmp
