@@ -1,10 +1,13 @@
 ﻿# Native Android Test Automation Framework
 
-A QA automation portfolio project for native Android apps, built with Appium, WebdriverIO, and JavaScript. The project focuses on reproducible app state, reliable UI synchronization, and actionable failure diagnostics.
+A QA automation portfolio project for native Android applications using Appium,
+WebdriverIO, and JavaScript. V1 focuses on reproducible app state, reliable UI
+synchronization, and actionable failure diagnostics.
 
-**Status:** Discovery and technical feasibility complete. V1 framework implementation is in progress.
+**Status:** Project discovery and technical feasibility complete. V1 approved for
+the baseline device.
 
-## Target App and Device
+## Test Environment
 
 | Item | Baseline |
 |---|---|
@@ -12,22 +15,21 @@ A QA automation portfolio project for native Android apps, built with Appium, We
 | APK | `mda-2.3.0-27.apk` |
 | Device | Physical Xiaomi Redmi Note 9S |
 | OS | Android 10 (API 29) |
-| Stack | JavaScript, Appium 3, WebdriverIO, UiAutomator2, Mocha |
-| Device tooling | Android SDK, ADB |
+| Automation stack | JavaScript, Appium 3, WebdriverIO, UiAutomator2, Mocha |
+| Device tooling | Android SDK and ADB |
 
 ## V1 Scope
 
-V1 focuses on native Android regression coverage for:
-
 - Authentication, logout, and supported negative login scenarios.
 - Product catalog, product details, and quantity selection.
-- Cart updates, item removal, empty state, and price calculations.
-- Simulated checkout, from shipping details to order confirmation.
-- App state preparation, synchronization, and failure diagnostics.
+- Cart updates, item removal, empty cart, and price calculations.
+- Simulated checkout from shipping details to order confirmation.
+- App state preparation, condition-based waits, and failure diagnostics.
 
-The baseline is one physical Android device. iOS, mobile browsers, and real payment transactions are outside the V1 scope.
+V1 targets a single physical Android device. iOS, mobile browser automation,
+and real payment transactions are outside the V1 scope.
 
-## Milestone 01 — Discovery and Technical Feasibility
+## Milestone 01 — Project Discovery & Technical Feasibility
 
 **Decision: GO for V1 on the baseline device.**
 
@@ -40,55 +42,36 @@ The baseline is one physical Android device. iOS, mobile browsers, and real paym
 | Shopping cart | 10/10 passed |
 | Checkout | 9/9 passed |
 | Representative cart runs | 3/3 passed without automatic retries |
-| Mean duration of those three runs | 19.02 seconds |
+| Mean duration of the three cart runs | 19.02 seconds |
 
-The checks were performed as feasibility probes. The three repeatability runs covered one representative cart scenario on the baseline device. They establish an initial baseline for V1 implementation.
+The functional checks were performed through proof-of-concept probes. The three
+repeatability runs covered one cart scenario on one device and provide an initial
+baseline for implementation.
 
 ### Findings That Guide V1
 
-| Finding | Planned framework response |
+| Finding | Planned response |
 |---|---|
-| The app reuses resource IDs across screens. | Scope locators to the relevant screen or component and check the destination screen explicitly. |
-| UI transitions and dialogs can briefly obscure the expected elements. | Wait for observable screen conditions and handle confirmation dialogs explicitly. |
-| App state can carry over across scenarios. | Prepare and verify the expected login and cart state before each relevant test. |
-| The device intermittently disconnected from ADB. | Check device availability before execution and capture diagnostics when the session fails. |
-
-## Local Setup
-
-Prerequisites: Node.js and npm, a JDK, Android SDK Platform-Tools, and a physical Android device with USB debugging enabled. Use a USB data cable and authorize the computer on the device when prompted.
-
-```powershell
-git clone https://github.com/Ali-Ennadafy/Appium-Mobile-Automation-Framework.git
-cd Appium-Mobile-Automation-Framework
-npm.cmd ci
-Copy-Item .env.example .env
-adb devices -l
-```
-
-Set `ANDROID_UDID` in `.env` to the serial shown by ADB. The device should appear with status `device`.
-
-```dotenv
-ANDROID_UDID=your_android_device_udid
-```
-
-Keep `.env` out of version control. The pinned APK is available from the [Sauce Labs v2.3.0 release](https://github.com/saucelabs/my-demo-app-android/releases/tag/2.3.0).
-
-### Running Tests
-
-The native V1 runner and its execution instructions are part of the implementation roadmap. The current native Android results are documented in the feasibility assessment. Any browser-based specs remaining in the repository are from the initial mobile Chrome prototype.
+| Resource IDs are reused across screens. | Scope locators and verify the destination screen explicitly. |
+| UI transitions and dialogs affect element availability. | Wait for observable screen conditions and handle dialogs explicitly. |
+| Authentication and cart state can carry over between scenarios. | Prepare and verify the required app state before each relevant test. |
+| ADB connectivity was intermittent. | Verify device availability before runs and capture session failures. |
 
 ## Documentation
 
-- [Project Overview](docs/01-Project-Discovery/Project-Overview.md) — problem statement, scope, and success criteria.
-- [Technical Feasibility Assessment](docs/01-Project-Discovery/Technical-Feasibility.md) — validation results, findings, risks, and the V1 decision.
+- [Project Overview](docs/01-Project-Discovery/Project-Overview.md)
+- [Technical Feasibility Assessment](docs/01-Project-Discovery/Technical-Feasibility.md)
 
 ## Roadmap
 
 - [x] Project discovery and technical feasibility.
 - [ ] Requirements engineering, risk analysis, and test strategy.
-- [ ] Native WebdriverIO configuration and the first runnable smoke tests.
-- [ ] Reusable screen objects, test data, and app state setup.
+- [ ] Native WebdriverIO runner and first executable smoke test.
+- [ ] Reusable screen objects and app state setup.
 - [ ] Regression coverage, failure diagnostics, and repeatability validation.
+
+Native test setup and execution instructions will be added with the first runnable
+V1 smoke test.
 
 ## Author
 
